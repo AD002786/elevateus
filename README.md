@@ -16,7 +16,7 @@ Out of the box, comments are saved in each visitor's own browser, so other peopl
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor**, paste in everything from [`supabase/schema.sql`](supabase/schema.sql), and click **Run**.
-3. Open **Project Settings → API** and copy the **Project URL** and the **anon public** key.
+3. Copy the **Project URL** and the **publishable** key (Project Settings → API Keys).
 4. Paste both into [`js/config.js`](js/config.js) and commit.
 
 The sidebar footer switches from "Comments: this browser only" to "Shared comments on". Visitors can read and add comments. To edit or delete comments, use **Table Editor → flyer_comments** in Supabase.

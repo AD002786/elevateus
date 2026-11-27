@@ -8,7 +8,10 @@
   const LS_KEY = 'evu-flyer-comments';
 
   function headers(extra) {
-    return Object.assign({ apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, extra || {});
+    // Legacy anon keys are JWTs and also go in Authorization; new sb_publishable_ keys go in apikey only.
+    const h = { apikey: key, 'Content-Type': 'application/json' };
+    if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
+    return Object.assign(h, extra || {});
   }
 
   function readLocal() {

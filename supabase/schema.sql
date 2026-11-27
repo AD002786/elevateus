@@ -21,3 +21,6 @@ create policy "read comments" on public.flyer_comments
 drop policy if exists "add comments" on public.flyer_comments;
 create policy "add comments" on public.flyer_comments
   for insert to anon with check (true);
+
+grant usage on schema public to anon;
+grant select, insert on public.flyer_comments to anon;

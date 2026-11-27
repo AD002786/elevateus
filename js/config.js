@@ -8,6 +8,6 @@
 // row-level-security policies in supabase/schema.sql allow (read + add comments).
 
 window.EVU_CONFIG = {
-  supabaseUrl: '',      // e.g. 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: ''   // Project Settings → API → anon public key
+  supabaseUrl: 'https://tmtzpgnavwaznwmeyeki.supabase.co',
+  supabaseAnonKey: 'sb_publishable_92JHsxe0VzPKcyBva4Qulg_xFGBrzwG'  // publishable key: safe to be public
 };
