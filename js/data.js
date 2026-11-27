@@ -1,0 +1,91 @@
+// ElevateUs flyer library — every flyer tagged by season, service line and market.
+// To add a flyer: drop full + thumb JPGs in assets/flyers/{full,thumb}/ and add a row below.
+
+window.EVU_DATA = {
+  seasons: [
+    { id: 'spring', name: 'Spring', months: 'Mar – May' },
+    { id: 'summer', name: 'Summer', months: 'Jun – Aug' },
+    { id: 'fall', name: 'Fall', months: 'Sep – Nov' },
+    { id: 'winter', name: 'Winter', months: 'Dec – Feb' },
+    { id: 'year-round', name: 'Year-Round', months: 'Emergency & ongoing' }
+  ],
+
+  services: [
+    { id: 'facility-maintenance', name: 'Facility Maintenance', market: 'Commercial',
+      summary: 'Preventive maintenance · HVAC & lighting · Plumbing & electrical · Routine repairs' },
+    { id: 'commercial-cleaning', name: 'Commercial Cleaning', market: 'Commercial',
+      summary: 'Office & facility cleaning · Restroom sanitation · Floor care & waxing · Glass & storefront detail' },
+    { id: 'construction-cleanup', name: 'Construction Cleanup', market: 'Commercial',
+      summary: 'Debris removal · Dust & residue · Window & surface detailing · Site turnover · Final detail' },
+    { id: 'exterior-grounds', name: 'Exterior & Grounds', market: 'Residential + Commercial',
+      summary: 'Pressure washing · Gutter cleaning & clog removal · Fences, decks & patios · Lawn & landscaping' },
+    { id: 'painting-flooring', name: 'Painting & Flooring', market: 'Residential',
+      summary: 'Interior & exterior painting · Trim & detail · Tile, hardwood, vinyl & laminate' },
+    { id: 'plumbing-hvac', name: 'Plumbing & HVAC', market: 'Residential + Commercial',
+      summary: 'Leak & pipe repair · Frozen faucets & pipe insulation · Drains · Water heaters · AC & heating tune-ups' },
+    { id: 'restoration-mold', name: 'Restoration & Mold', market: 'Residential + Commercial',
+      summary: 'Water, fire, smoke & storm damage · Mold inspection, removal & air purification · Rebuild' }
+  ],
+
+  markets: [
+    { id: 'residential', name: 'Residential', summary: 'Homeowners' },
+    { id: 'commercial', name: 'Commercial', summary: 'Businesses, facilities, apartment complexes & job sites' }
+  ],
+
+  flyers: [
+    { id: 'spring', title: 'Spring Into a Fresh Start', seasons: ['spring'], services: ['exterior-grounds', 'painting-flooring'], markets: ['residential'],
+      points: ['Pressure washing', 'Interior & exterior painting', 'Residential landscaping', 'Flooring & tile'] },
+    { id: 'summer', title: 'Summer Property Refresh', seasons: ['summer'], services: ['exterior-grounds', 'painting-flooring', 'plumbing-hvac'], markets: ['residential'],
+      points: ['Pressure washing', 'Exterior painting', 'Landscaping & lawn care', 'Flooring & tile', 'Plumbing services'] },
+    { id: 'hvac-summer', title: 'Stay Cool All Summer', seasons: ['summer'], services: ['plumbing-hvac'], markets: ['residential'],
+      points: ['AC tune-ups', 'Filter changes', 'System checks', 'Seasonal maintenance'] },
+    { id: 'fall', title: 'Fall Into a Fresh Start', seasons: ['fall'], services: ['exterior-grounds', 'painting-flooring'], markets: ['residential'],
+      points: ['Fall cleanup', 'Gutter cleaning', 'Pressure washing', 'Painting (interior & exterior)', 'Landscaping & maintenance'] },
+    { id: 'gutter-cleaning', title: 'Gutter Cleaning — Protected Year-Round', seasons: ['fall'], services: ['exterior-grounds'], markets: ['residential', 'commercial'],
+      points: ['Debris removal', 'Prevent water damage', 'Extend gutter life', 'Safe & professional service'] },
+    { id: 'gutter-cleaning-wide', title: 'Gutter Cleaning — Protect Your Home', seasons: ['fall'], services: ['exterior-grounds'], markets: ['residential', 'commercial'],
+      points: ['Residential & commercial', 'Prevent water damage', 'Clog removal', 'Safe & professional'] },
+    { id: 'winter', title: 'Keep Your Property Winter Ready', seasons: ['winter'], services: ['exterior-grounds', 'plumbing-hvac'], markets: ['residential'],
+      points: ['Frozen faucet protection', 'Gutter cleaning', 'Weather prep & protection', 'Seasonal property prep'] },
+    { id: 'frozen-faucets', title: 'Frozen Faucets', seasons: ['winter'], services: ['plumbing-hvac'], markets: ['residential'],
+      points: ['Faucet covers', 'Freeze prevention', 'Pipe insulation', 'Safe winter service'] },
+    { id: 'hvac-winter', title: 'Winter Ready Home Comfort', seasons: ['winter'], services: ['plumbing-hvac'], markets: ['residential'],
+      points: ['Heating tune-ups', 'Filter changes', 'System checks', 'Seasonal maintenance'] },
+    { id: 'winter-plumbing', title: 'Winter Plumbing Services', seasons: ['winter'], services: ['plumbing-hvac'], markets: ['residential', 'commercial'],
+      points: ['Pipe repair & replacement', 'Water heater services', 'Winter pipe protection', 'Drain cleaning & clog removal'] },
+    { id: 'facility-maintenance', title: 'Facility Maintenance Services', seasons: ['year-round'], services: ['facility-maintenance'], markets: ['commercial'],
+      points: ['Preventive maintenance', 'HVAC & lighting', 'Plumbing & electrical', 'Routine repairs'] },
+    { id: 'commercial-cleaning', title: 'Commercial Cleaning', seasons: ['year-round'], services: ['commercial-cleaning'], markets: ['commercial'],
+      points: ['Office & facility cleaning', 'Restroom sanitation', 'Floor care', 'High-touch surface cleaning'] },
+    { id: 'commercial-cleaning-solutions', title: 'Commercial Cleaning Solutions', seasons: ['year-round'], services: ['commercial-cleaning'], markets: ['commercial'],
+      points: ['Office & facility cleaning', 'Restroom sanitation', 'Floor care', 'High-touch surface cleaning'] },
+    { id: 'window-cleaning', title: 'See Your Building Shine', seasons: ['year-round'], services: ['commercial-cleaning'], markets: ['commercial'],
+      points: ['Glass cleaning', 'Spot-free finish', 'Frame wipe-down', 'Storefront detail'] },
+    { id: 'floor-waxing', title: 'Floor Waxing', seasons: ['year-round'], services: ['commercial-cleaning'], markets: ['commercial'],
+      points: ['Strip & wax', 'Surface preparation', 'Long-lasting protection', 'High-gloss finish'] },
+    { id: 'post-construction-cleanup', title: 'Post-Construction Cleanup', seasons: ['year-round'], services: ['construction-cleanup'], markets: ['commercial'],
+      points: ['Debris removal', 'Dust & residue cleaning', 'Window & surface detailing', 'Construction site turnover'] },
+    { id: 'final-clean', title: 'Final Clean — Ready to Open', seasons: ['year-round'], services: ['construction-cleanup'], markets: ['commercial'],
+      points: ['Dust cleanup', 'Debris removal', 'Surface wipe-down', 'Final detail'] },
+    { id: 'disaster-restoration', title: 'Disaster Restoration', seasons: ['year-round'], services: ['restoration-mold'], markets: ['residential'],
+      points: ['Water damage restoration', 'Fire & smoke restoration', 'Storm damage repairs', 'Emergency cleanup & recovery'] },
+    { id: 'disaster-restoration-commercial', title: 'Disaster Restoration — Fast Recovery', seasons: ['year-round'], services: ['restoration-mold'], markets: ['commercial'],
+      points: ['Water damage', 'Fire & smoke cleanup', 'Mold remediation', 'Restoration & rebuild'] },
+    { id: 'mold-removal', title: 'Mold Removal', seasons: ['year-round'], services: ['restoration-mold'], markets: ['residential'],
+      points: ['Mold inspection & testing', 'Safe removal & remediation', 'Air purification', 'Moisture control'] },
+    { id: 'pressure-washing', title: 'Pressure Washing', seasons: ['spring', 'summer', 'fall'], services: ['exterior-grounds'], markets: ['residential', 'commercial'],
+      points: ['Driveways & sidewalks', 'Building exteriors', 'Fences & decks', 'Patios & hardscapes'] },
+    { id: 'residential-landscaping', title: 'Residential Landscaping', seasons: ['spring', 'summer'], services: ['exterior-grounds'], markets: ['residential'],
+      points: ['Lawn maintenance', 'Planting & mulching', 'Hedge trimming', 'Tree & shrub care'] },
+    { id: 'painting', title: 'Interior & Exterior Painting', seasons: ['spring', 'summer', 'fall'], services: ['painting-flooring'], markets: ['residential'],
+      points: ['Interior painting', 'Exterior painting', 'Trim & detail work', 'Color refresh'] },
+    { id: 'flooring-tile', title: 'Flooring & Tile', seasons: ['spring'], services: ['painting-flooring'], markets: ['residential'],
+      points: ['Tile installation', 'Hardwood flooring', 'Vinyl & laminate', 'Repairs & replacement'] },
+    { id: 'plumbing', title: 'Plumbing Services', seasons: ['summer', 'year-round'], services: ['plumbing-hvac'], markets: ['residential', 'commercial'],
+      points: ['Leak repairs', 'Drain cleaning', 'Water heater services', 'Plumbing installation & maintenance'] },
+    { id: 'founder-justin-swaine', title: 'Meet the Founder — Justin Swaine', seasons: [], services: [], markets: [], team: true,
+      points: ['Founder & CEO', 'Leadership', 'Innovation', 'Integrity', 'Community'] },
+    { id: 'justin-swaine-bio', title: 'Justin Swaine — Bio', seasons: [], services: [], markets: [], team: true,
+      points: ['Entrepreneur', 'Community leader', 'Innovator', 'Lifelong hustler'] }
+  ]
+};
