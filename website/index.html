@@ -419,6 +419,13 @@ header.scrolled{box-shadow:0 6px 24px rgba(20,21,43,.08)}
 .bio.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.bio.flip .pic{order:2}
 .teamshot{position:relative;border-radius:24px;overflow:hidden}
 .teamshot img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:center 40%}
+.tpromise{list-style:none;margin:28px 0 0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tpromise li{display:flex;gap:14px;align-items:flex-start;padding:0 22px}
+.tpromise li+li{border-left:1px solid var(--line)}
+.tpromise i{flex:none;color:var(--red);margin-top:2px}
+.tpromise b{display:block;font-weight:600}.tpromise span{display:block;color:var(--mute);font-size:15px;line-height:1.45}
+@media(max-width:900px){.tpromise{grid-template-columns:1fr 1fr;gap:20px 0}.tpromise li:nth-child(3){border-left:0}}
+@media(max-width:520px){.tpromise{grid-template-columns:1fr}.tpromise li{border-left:0!important;padding:0}}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
 .tgrid div{border:1px solid var(--line);border-radius:16px;padding:24px}
 .tgrid b{display:block;font-size:40px;font-weight:600;color:var(--blue);line-height:1}
@@ -435,7 +442,6 @@ header.scrolled{box-shadow:0 6px 24px rgba(20,21,43,.08)}
     <div class="wrap decade split">
       <div class="reveal">
         <h2>One Accountable Partner for the Life of Your Property</h2>
-        <div class="years"><b><span data-count="12">12</span>+</b><span>Years<br>Experience</span></div>
       </div>
       <div class="reveal">
         <p class="lead">At Elevate Us Contracting &amp; Consulting Group, we take pride in delivering reliable, high-quality solutions for both residential and commercial projects. Our mission is to bring efficiency, value and long-term impact to every project we touch.</p>
@@ -477,12 +483,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(20,21,43,.08)}
     <div class="wrap">
       <div class="center reveal" style="margin-bottom:40px"><h2>Meet the Team</h2><p class="lead">Trained, uniformed and accountable. These are the people who care for your property, visit after visit.</p></div>
       <figure class="teamshot reveal" style="margin:0"><img src="img/hero-team.jpg" alt="The full Elevate Us team in branded uniforms" loading="lazy"></figure>
-      <div class="tgrid">
-        <div class="reveal"><b><span data-count="12">12</span><i>+</i></b><span>Years experience</span></div>
-        <div class="reveal"><b><span data-count="45">45</span><i>+</i></b><span>Released projects</span></div>
-        <div class="reveal"><b><span data-count="25">25</span><i>+</i></b><span>Happy clients</span></div>
-        <div class="reveal"><b><span data-count="30">30</span><i>+</i></b><span>Ongoing projects</span></div>
-      </div>
+      <ul class="tpromise reveal"><li><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><div><b>Uniformed &amp; Trained</b><span>Every team member represents the brand</span></div></li><li><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><div><b>Fully Equipped</b><span>Professional-grade tools on every job</span></div></li><li><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><div><b>One Point of Contact</b><span>Clear updates from start to finish</span></div></li><li><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></i><div><b>Final Walkthrough</b><span>Work checked before we leave</span></div></li></ul>
     </div>
   </section>
 
